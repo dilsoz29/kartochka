@@ -92,28 +92,33 @@ jobs:
         run: npm run typecheck
 
   deploy:
-    name: Trigger Render Deploy
+    name: Trigger Render Deploy & Health Check
     runs-on: ubuntu-latest
     needs: [verify-backend, verify-web, verify-mobile]
     steps:
-      - name: Trigger Render Backend deploy hook
+      - name: Trigger Render Backend deploy hook (optional)
         env:
           RENDER_API_DEPLOY_HOOK_URL: ${{ secrets.RENDER_API_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$RENDER_API_DEPLOY_HOOK_URL" ]; then
-            echo "::error::RENDER_API_DEPLOY_HOOK_URL secret is not configured in GitHub repository settings."
-            exit 1
+            echo "::notice::RENDER_API_DEPLOY_HOOK_URL is not set; relying on Render Blueprint autoDeploy."
+            exit 0
           fi
           curl --fail --silent --show-error -X POST "$RENDER_API_DEPLOY_HOOK_URL"
           echo "Triggered kartochka-api deploy on Render."
 
-      - name: Trigger Render Web deploy hook
+      - name: Trigger Render Web deploy hook (optional)
         env:
           RENDER_WEB_DEPLOY_HOOK_URL: ${{ secrets.RENDER_WEB_DEPLOY_HOOK_URL }}
         run: |
           if [ -z "$RENDER_WEB_DEPLOY_HOOK_URL" ]; then
-            echo "::notice::RENDER_WEB_DEPLOY_HOOK_URL secret is not set; skipping static site trigger."
+            echo "::notice::RENDER_WEB_DEPLOY_HOOK_URL is not set; relying on Render Blueprint autoDeploy."
             exit 0
           fi
           curl --fail --silent --show-error -X POST "$RENDER_WEB_DEPLOY_HOOK_URL"
           echo "Triggered kartochka-web deploy on Render."
+
+      - name: Verify live Render API health
+        run: |
+          curl --fail --silent --show-error --max-time 30 https://kartochka-api-l0jx.onrender.com/api/health
+          echo ""

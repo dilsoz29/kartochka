@@ -14,7 +14,8 @@ function resolveApiBaseUrl(): string {
   const apiHost = import.meta.env.VITE_API_HOST?.trim();
   if (apiHost) {
     const cleanHost = apiHost.replace(/^https?:\/\//, '').replace(/\/+$/, '');
-    return `https://${cleanHost}/api`;
+    const publicHost = cleanHost.includes('.') ? cleanHost : `${cleanHost}.onrender.com`;
+    return `https://${publicHost}/api`;
   }
   return '/api';
 }

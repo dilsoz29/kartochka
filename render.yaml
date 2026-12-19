@@ -5,7 +5,7 @@ services:
     plan: free
     rootDir: backend
     branch: main
-    autoDeploy: false
+    autoDeploy: true
     buildCommand: npm ci --include=dev && npm run db:generate && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
@@ -19,7 +19,7 @@ services:
       - key: JWT_REFRESH_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        sync: false
+        value: https://kartochka-web.onrender.com
       - key: SEED_DEMO_PASSWORD
         value: Talaba123!
 
@@ -28,7 +28,7 @@ services:
     runtime: static
     rootDir: web
     branch: main
-    autoDeploy: false
+    autoDeploy: true
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
