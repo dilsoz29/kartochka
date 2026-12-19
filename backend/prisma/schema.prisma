@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               Int            @id @default(autoincrement())
+  email            String         @unique
+  name             String
+  passwordHash     String
+  reminderTime     String         @default("20:00")
+  remindersEnabled Boolean        @default(true)
+  createdAt        DateTime       @default(now())
+  decks            Deck[]
+  refreshTokens    RefreshToken[]
+  reviews          Review[]
+  reminders        Reminder[]
+}
+
+model RefreshToken {
+  id        Int       @id @default(autoincrement())
+  tokenHash String    @unique
+  familyId  String
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  revokedAt DateTime?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+  @@index([familyId])
+}
+
+model Deck {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  description  String   @default("")
+  category     String   @default("Ingliz tili")
+  color        String   @default("#2563eb")
+  dailyGoal    Int      @default(15)
+  reminderTime String   @default("20:00")
+  isArchived   Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  words        Word[]
+
+  @@index([userId])
+}
+
+model Word {
+  id             Int       @id @default(autoincrement())
+  deckId         Int
+  deck           Deck      @relation(fields: [deckId], references: [id], onDelete: Cascade)
+  term           String
+  translation    String
+  example        String    @default("")
+  level          Int       @default(0)
+  correctCount   Int       @default(0)
+  wrongCount     Int       @default(0)
+  nextReviewDate String
+  lastReviewedAt DateTime?
+  createdAt      DateTime  @default(now())
+  reviews        Review[]
+
+  @@unique([deckId, term])
+  @@index([deckId, nextReviewDate])
+}
+
+model Review {
+  id            Int      @id @default(autoincrement())
+  wordId        Int
+  word          Word     @relation(fields: [wordId], references: [id], onDelete: Cascade)
+  userId        Int
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  result        String
+  previousLevel Int
+  newLevel      Int
+  reviewedDate  String
+  reviewedAt    DateTime @default(now())
+
+  @@index([wordId])
+  @@index([userId, reviewedDate])
+}
+
+model Reminder {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  deckId    Int?
+  isRead    Boolean  @default(false)
+  dueDate   String
+  createdAt DateTime @default(now())
+
+  @@index([userId, isRead])
+  @@index([userId, dueDate])
+}

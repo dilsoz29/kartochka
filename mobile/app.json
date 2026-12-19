@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "So'zlar",
+    "slug": "kartochka-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uz.flashcards.sozlar"
+    },
+    "android": {
+      "package": "uz.flashcards.sozlar",
+      "versionCode": 1,
+      "edgeToEdgeEnabled": true
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font"
+    ]
+  }
+}

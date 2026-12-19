@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "So'zlar Flashcards API",
+    "_postman_id": "a7f2b5c8-19d4-4e82-9a3f-1234567890ab",
+    "description": "Express + Prisma + SQLite asosidagi 10 ta REST API endpointlar to'plami (Deck CRUD, Word CRUD va Leitner Review).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "deckId",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "wordId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Decks",
+      "item": [
+        {
+          "name": "GET /decks — Barcha decklar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/decks?page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["decks"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /decks/:id — Bitta deck",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/decks/{{deckId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["decks", "{{deckId}}"]
+            }
+          }
+        },
+        {
+          "name": "POST /decks — Yangi deck yaratish",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Nemis tili A1\",\n  \"description\": \"Boshlang'ich kundalik so'zlar\",\n  \"category\": \"Nemis tili\",\n  \"color\": \"#7c3aed\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/decks",
+              "host": ["{{baseUrl}}"],
+              "path": ["decks"]
+            }
+          }
+        },
+        {
+          "name": "PUT /decks/:id — Deckni yangilash",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Nemis tili A1–A2\",\n  \"description\": \"Yangilangan ta'rif\",\n  \"category\": \"Nemis tili\",\n  \"color\": \"#0284c7\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/decks/{{deckId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["decks", "{{deckId}}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE /decks/:id — Deckni o'chirish",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/decks/{{deckId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["decks", "{{deckId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Words & Review",
+      "item": [
+        {
+          "name": "GET /decks/:deckId/words — So'zlar ro'yxati",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/decks/{{deckId}}/words?due=true&page=1&limit=20",
+              "host": ["{{baseUrl}}"],
+              "path": ["decks", "{{deckId}}", "words"],
+              "query": [
+                { "key": "due", "value": "true" },
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "20" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /decks/:deckId/words — Yangi so'z qo'shish",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"term\": \"resilient\",\n  \"translation\": \"chidamli, moslashuvchan\",\n  \"example\": \"She is resilient in the face of challenges.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/decks/{{deckId}}/words",
+              "host": ["{{baseUrl}}"],
+              "path": ["decks", "{{deckId}}", "words"]
+            }
+          }
+        },
+        {
+          "name": "PUT /words/:id — So'zni tahrirlash",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"term\": \"resilient\",\n  \"translation\": \"bardoshli, tez tiklanuvchan\",\n  \"example\": \"A resilient system recovers quickly.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/words/{{wordId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["words", "{{wordId}}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE /words/:id — So'zni o'chirish",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/words/{{wordId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["words", "{{wordId}}"]
+            }
+          }
+        },
+        {
+          "name": "POST /words/:id/review — Takrorlash natijasi",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"result\": \"known\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/words/{{wordId}}/review",
+              "host": ["{{baseUrl}}"],
+              "path": ["words", "{{wordId}}", "review"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

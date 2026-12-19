@@ -1,0 +1,81 @@
+Project kartochka {
+  database_type: 'SQLite'
+}
+
+Table User {
+  id int [pk, increment]
+  email varchar [unique, not null]
+  name varchar [not null]
+  passwordHash varchar [not null]
+  reminderTime varchar [default: '20:00']
+  remindersEnabled boolean [default: true]
+  createdAt datetime [default: `now()`]
+}
+
+Table Deck {
+  id int [pk, increment]
+  userId int [not null]
+  title varchar [not null]
+  description varchar [default: '']
+  category varchar [default: 'Ingliz tili']
+  color varchar [default: '#2563eb']
+  dailyGoal int [default: 15]
+  reminderTime varchar [default: '20:00']
+  isArchived boolean [default: false]
+  createdAt datetime [default: `now()`]
+  updatedAt datetime [not null]
+}
+
+Table Word {
+  id int [pk, increment]
+  deckId int [not null]
+  term varchar [not null]
+  translation varchar [not null]
+  example varchar [default: '']
+  level int [default: 0]
+  correctCount int [default: 0]
+  wrongCount int [default: 0]
+  nextReviewDate varchar [not null]
+  lastReviewedAt datetime
+  createdAt datetime [default: `now()`]
+}
+
+Table Review {
+  id int [pk, increment]
+  wordId int [not null]
+  userId int [not null]
+  result varchar [not null]
+  previousLevel int [not null]
+  newLevel int [not null]
+  reviewedDate varchar [not null]
+  reviewedAt datetime [default: `now()`]
+}
+
+Table Reminder {
+  id int [pk, increment]
+  userId int [not null]
+  deckId int
+  title varchar [not null]
+  message varchar [not null]
+  dueDate varchar [not null]
+  isRead boolean [default: false]
+  createdAt datetime [default: `now()`]
+}
+
+Table RefreshToken {
+  id int [pk, increment]
+  userId int [not null]
+  tokenHash varchar [unique, not null]
+  familyId varchar [not null]
+  expiresAt datetime [not null]
+  revokedAt datetime
+  createdAt datetime [default: `now()`]
+}
+
+Ref: Deck.userId > User.id
+Ref: Word.deckId > Deck.id
+Ref: Review.wordId > Word.id
+Ref: Review.userId > User.id
+Ref: Reminder.userId > User.id
+Ref: Reminder.deckId > Deck.id
+Ref: RefreshToken.userId > User.id

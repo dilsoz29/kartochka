@@ -1,0 +1,16 @@
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+*.apk
+mobile/android/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+backend/prisma/*.db
+backend/prisma/*.db-journal
+backend/prisma/*.db-wal
+backend/prisma/*.db-shm
