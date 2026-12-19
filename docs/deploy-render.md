@@ -2,6 +2,12 @@
 
 Loyiha **Render Blueprint** (`render.yaml`) va **GitHub Actions CI/CD** (`.github/workflows/deploy-render.yml`) bilan to'liq sozlangan.
 
+## Jonli servislar (Render)
+
+- **Web ilova:** https://kartochka-web.onrender.com
+- **Backend API:** https://kartochka-api-l0jx.onrender.com/api
+- **Health check:** https://kartochka-api-l0jx.onrender.com/api/health
+
 ## Arxitektura
 
 - **`kartochka-api`** — Express + Prisma + SQLite Web Service (`rootDir: backend`, `/api/health`)
